@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.2.5
+- Update dependencies.
+
 ## v0.2.4
 ### Changes
 - Change how memory is measured on linux.
