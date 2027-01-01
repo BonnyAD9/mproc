@@ -18,7 +18,7 @@ impl Args {
     pub fn parse(mut args: Pareg) -> Result<Self> {
         let mut res = Args::default();
 
-        while let Some(arg) = args.next() {
+        while let Some(arg) = args.next_str() {
             match arg {
                 "-h" | "--help" | "-?" => {
                     res.helped = true;
@@ -52,7 +52,7 @@ impl Args {
                     >()?.0;
                 }
                 "--" => {
-                    res.program = args.next().map(str::to_string);
+                    res.program = args.next_str().map(str::to_string);
                     res.args.extend(
                         args.remaining().iter().map(|a| a.to_string()),
                     );
